@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Slots Sab's Home</title>
+
+    <!-- TODO EL ESTILO (CSS) DENTRO DEL HTML -->
+
+    <style>
+
+        :root {
+
+            --fondo-pagina: #c0392b; /* Rojo */
+
+            --boton-ganador: #27ae60; /* Verde */
+
+            --texto-amarillo: #f1c40f;
+
+            --blanco: #ffffff;
+
+            --oscuro: #2c3e50;
+
+        }
+
+        body {
+
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+            background-color: var(--fondo-pagina);
+
+            color: var(--blanco);
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            margin: 0;
+
+            padding: 10px;
+
+            overflow-x: hidden;
+
+            touch-action: manipulation;
+
+        }
+
+        /* DISEÑO DEL TÍTULO */
+
+        #main-title {
+
+            text-align: center;
+
+            margin: 15px 0;
+
+            line-height: 1.2;
+
+        }
+
+        .brand-name {
+
+            font-family: 'Georgia', serif;
+
+            font-size: 2.2rem;
+
+            color: var(--texto-amarillo);
+
+            font-weight: bold;
+
+            font-style: italic;
+
+            display: block;
+
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+
+        }
+
+        .title-desc {
+
+            font-family: sans-serif;
+
+            font-size: 1rem;
+
+            color: var(--blanco);
+
+            font-weight: bold;
+
+            display: block;
+
+            margin-top: 10px;
+
+            padding: 0 15px;
+
+        }
+
+        .stats { 
+
+            background: var(--oscuro);
+
+            color: white;
+
+            padding: 8px 20px;
+
+            border-radius: 30px;
+
+            margin-bottom: 15px;
+
+            font-size: 1rem;
+
+            font-weight: bold;
+
+            border: 2px solid var(--texto-amarillo);
+
+        }
+
+        /* GRILLA DE BOTONES */
+
+        .grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(5, 1fr);
+
+            gap: 8px;
+
+            width: 100%;
+
+            max-width: 380px;
+
+        }
+
+        .card {
+
+            width: 100%;
+
+            aspect-ratio: 1 / 1;
+
+            perspective: 1000px;
+
+            -webkit-perspective: 1000px;
+
+        }
+
+        .card-inner {
+
+            position: relative;
+
+            width: 100%;
+
+            height: 100%;
+
+            transition: transform 0.6s;
+
+            transform-style: preserve-3d;
+
+            -webkit-transform-style: preserve-3d;
+
+        }
+
+        .card.flipped .card-inner {
+
+            transform: rotateY(180deg);
+
+            -webkit-transform: rotateY(180deg);
+
+        }
+
+        .card-front, .card-back {
+
+            position: absolute;
+
+            width: 100%;
+
+            height: 100%;
+
+            backface-visibility: hidden;
+
+            -webkit-backface-visibility: hidden;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 12px;
+
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+
+        }
+
+        .card-front {
+
+            background: var(--blanco);
+
+            font-size: 1.8rem;
+
+            border: 2px solid var(--oscuro);
+
+        }
+
+        /* AL GIRAR SE PONE VERDE */
+
+        .card-back {
+
+            background: var(--boton-ganador);
+
+            color: white;
+
+            transform: rotateY(180deg);
+
+            -webkit-transform: rotateY(180deg);
+
+            font-size: 0.7rem;
+
+            font-weight: bold;
+
+            text-align: center;
+
+            padding: 2px;
+
+            border: 2px solid var(--blanco);
+
+        }
+
+        /* OVERLAY DE RESULTADOS */
+
+        #overlay {
+
+            display: none;
+
+            position: fixed;
+
+            top: 0; left: 0; width: 100%; height: 100%;
+
+            background: rgba(0,0,0,0.95);
+
+            z-index: 9999;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+
+        }
+
+        .btn-ws {
+
+            display: inline-block;
+
+            background: var(--boton-ganador);
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 18px 35px;
+
+            border-radius: 50px;
+
+            font-size: 1.3rem;
+
+            font-weight: bold;
+
+            margin-top: 25px;
+
+            box-shadow: 0 0 20px var(--boton-ganador);
+
+            animation: pulse 1.5s infinite;
+
+        }
+
+        #timer-box {
+
+            font-size: 2rem;
+
+            color: var(--texto-amarillo);
+
+            font-weight: bold;
+
+            margin-top: 15px;
+
+        }
+
+        @keyframes pulse {
+
+            0% { transform: scale(1); }
+
+            50% { transform: scale(1.05); }
+
+            100% { transform: scale(1); }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1 id="main-title">
+
+        <span class="brand-name">Slots Sab's Home</span>
+
+        <span class="title-desc">¡Gira 5 botones y si coincides en 3 👉 pedí tu Descuento! 💪</span>
+
+    </h1>
+
+    <div class="stats" id="status-bar">TIROS: <span id="attempts">0</span> / 5</div>
+
+    <div class="grid" id="grid"></div>
+
+    <div id="overlay">
+
+        <h1 id="over-title">RESULTADO</h1>
+
+        <p id="over-msg" style="font-size: 1.3rem;"></p>
+
+        <div id="action-area"></div>
+
+    </div>
+
+    <script>
+
+        const grid = document.getElementById('grid');
+
+        const attemptsText = document.getElementById('attempts');
+
+        const overlay = document.getElementById('overlay');
+
+        const overTitle = document.getElementById('over-title');
+
+        const overMsg = document.getElementById('over-msg');
+
+        const actionArea = document.getElementById('action-area');
+
+        let attempts = 0;
+
+        let selectedValues = [];
+
+        let gameActive = true;
+
+        // --- RESTRICCIÓN 24 HORAS ---
+
+        function checkLockout() {
+
+            const lastPlayed = localStorage.getItem('sabs_home_play');
+
+            if (lastPlayed) {
+
+                const now = new Date().getTime();
+
+                const diff = now - lastPlayed;
+
+                const hours24 = 24 * 60 * 60 * 1000;
+
+                if (diff < hours24) {
+
+                    gameActive = false;
+
+                    showLockoutScreen(hours24 - diff);
+
+                    return true;
+
+                }
+
+            }
+
+            return false;
+
+        }
+
+        function showLockoutScreen(remainingMs) {
+
+            overlay.style.display = 'flex';
+
+            overTitle.innerText = "¡Vuelve pronto!";
+
+            overMsg.innerText = "Ya jugaste hoy. Podrás volver a intentar en:";
+
+            actionArea.innerHTML = `<div id="timer-box"></div>`;
+
+            
+
+            const timerBox = document.getElementById('timer-box');
+
+            const timerInterval = setInterval(() => {
+
+                remainingMs -= 1000;
+
+                if (remainingMs <= 0) {
+
+                    clearInterval(timerInterval);
+
+                    location.reload();
+
+                }
+
+                const h = Math.floor(remainingMs / 3600000);
+
+                const m = Math.floor((remainingMs % 3600000) / 60000);
+
+                const s = Math.floor((remainingMs % 60000) / 1000);
+
+                timerBox.innerText = `${h}h ${m}m ${s}s`;
+
+            }, 1000);
+
+        }
+
+        // --- INICIO DEL JUEGO ---
+
+        const emojis = ['🍕','🍔','🍟','🌭','🍣','🌮','🍦','🍩','🍪','🥨','🍰','♥️','🍜','🥘','🍲','🥑','🥞','🥐','🥙','🥪','🥡','🥧','🍫','🍭','🍹','🍺','🥤','🧁','🍖','🍗'];
+
+        // MAZO CARGADO: 9 de 10%, 9 de 20%, 9 de 30% = 27 ganadoras.
+
+        // Solo 2 Promo Gratis (Nunca ganarás este).
+
+        const pool = [
+
+            "Dto. 10%", "Dto. 10%", "Dto. 10%", "Dto. 10%", "Dto. 10%", "Dto. 10%", "Dto. 10%", "Dto. 10%", "Dto. 10%",
+
+            "Dto. 20%", "Dto. 20%", "Dto. 20%", "Dto. 20%", "Dto. 20%", "Dto. 20%", "Dto. 20%", "Dto. 20%", "Dto. 20%",
+
+            "Dto. 30%", "Dto. 30%", "Dto. 30%", "Dto. 30%", "Dto. 30%", "Dto. 30%", "Dto. 30%", "Dto. 30%", "Dto. 30%",
+
+            "PROMO GRATIS", "PROMO GRATIS", "Dto. 50%"
+
+        ];
+
+        const shuffledPool = pool.sort(() => Math.random() - 0.5);
+
+        function createBoard() {
+
+            if (checkLockout()) return;
+
+            for (let i = 0; i < 30; i++) {
+
+                const card = document.createElement('div');
+
+                card.className = 'card';
+
+                card.innerHTML = `
+
+                    <div class="card-inner">
+
+                        <div class="card-front">${emojis[i]}</div>
+
+                        <div class="card-back">${shuffledPool[i]}</div>
+
+                    </div>
+
+                `;
+
+                card.onclick = () => flipCard(card, shuffledPool[i]);
+
+                grid.appendChild(card);
+
+            }
+
+        }
+
+        function flipCard(cardElement, value) {
+
+            if (!gameActive || attempts >= 5 || cardElement.classList.contains('flipped')) return;
+
+            cardElement.classList.add('flipped');
+
+            attempts++;
+
+            attemptsText.innerText = attempts;
+
+            selectedValues.push(value);
+
+            if (attempts === 5) {
+
+                gameActive = false;
+
+                localStorage.setItem('sabs_home_play', new Date().getTime());
+
+                setTimeout(checkResults, 800);
+
+            }
+
+        }
+
+        function checkResults() {
+
+            const counts = {};
+
+            selectedValues.forEach(v => counts[v] = (counts[v] || 0) + 1);
+
+            let prize = null;
+
+            if (counts["Dto. 10%"] >= 3) prize = "Dto. 10%";
+
+            else if (counts["Dto. 20%"] >= 3) prize = "Dto. 20%";
+
+            else if (counts["Dto. 30%"] >= 3) prize = "Dto. 30%";
+
+            overlay.style.display = 'flex';
+
+            if (prize) {
+
+                overTitle.innerText = "¡FELICITACIONES!";
+
+                overTitle.style.color = "#27ae60";
+
+                overMsg.innerHTML = `¡Sos un ganador!<br>Obtuviste un <strong>${prize}</strong>`;
+
+                
+
+                const textMsg = encodeURIComponent(`RETIRA TU PREMIO: He ganado un ${prize} en Slots Sab's Home`);
+
+                const whatsappUrl = `https://api.whatsapp.com/send?phone=543464620200&text=${textMsg}`;
+
+                
+
+                actionArea.innerHTML = `<a href="${whatsappUrl}" class="btn-ws">RETIRA TU PREMIO</a>`;
+
+            } else {
+
+                overTitle.innerText = "¡CASI LO LOGRAS!";
+
+                overTitle.style.color = "#e74c3c";
+
+                overMsg.innerText = "No salieron 3 iguales. ¡Vuelve a intentar mañana!";
+
+                actionArea.innerHTML = `<button onclick="location.reload()" style="background:white; border:none; padding:12px 25px; border-radius:50px; margin-top:20px; font-weight:bold; color:black;">CERRAR</button>`;
+
+            }
+
+        }
+
+        createBoard();
+
+    </script>
+
+</body>
+
+</html>
